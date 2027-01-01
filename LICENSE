@@ -1,0 +1,227 @@
+OpenWatch Snapshot License — Version 1.0
+SPDX-License-Identifier: LicenseRef-OpenWatch-Snapshot-1.0
+
+Copyright (C) 2026 OpenWatch Team and contributors (see CREDITS.md and NOTICE)
+Official Source Repository: Published by OpenWatch Team (advertised via --source-url on hosted servers)
+
+This source-available (non-commercial) software and accompanying documentation
+(the "Software") are licensed under the terms of the OpenWatch Snapshot License,
+Version 1.0 ("this License"). By obtaining, copying, modifying, compiling,
+linking, distributing, or operating the Software or any Modified Version, you
+agree to be bound by this License. If you do not agree to all terms of this
+License, you are not granted any rights to use, copy, modify, distribute, or
+operate the Software.
+
+1. Definitions
+
+"Copyright Holder" means OpenWatch Team, acting collectively on behalf of the
+contributors who have granted publishing and relicensing rights under CLA.md.
+
+"Software" means this published snapshot of OpenWatch (server, launcher, client
+DLL, build and analysis tools, schemas, and documentation) in Source or Object
+form, as made available by the Copyright Holder.
+
+"Modified Version" means any derivative work, patch, configuration change,
+fork, add-on, wrapper, proxy, authentication gateway, store backend, launcher,
+or bundled binary that modifies, incorporates, extends, links with, or routes
+player traffic to or through the Software. Standard, unmodified general-purpose
+infrastructure or transport software (such as unmodified OpenSSH, WireGuard,
+nginx, HAProxy, firewall or NAT tools, systemd, or standard operating-system or
+container runtimes) used purely for network routing, transport security, or
+process supervision without imposing paywalls, commercial gates, or modifying
+server or game logic is NOT a Modified Version.
+
+"Public Server" means any running instance of the Software or a Modified Version
+made reachable over any network (including the Internet, public or community
+VPNs, SSH/TCP/UDP tunnels, or reverse proxies) to any person outside the
+Operator's own household or private non-public local evaluation environment.
+
+"Operator" means any natural person, group, or legal entity that deploys, runs,
+manages, proxies, tunnels, advertises, or exposes a Public Server.
+
+"Direct Hosting Costs" means strictly and exclusively the actual, recurring
+third-party infrastructure charges invoiced solely to keep a specific Public
+Server online: bare-metal or VPS server lease, metered network traffic overages,
+basic DDoS protection, and DNS domain registration fees. "Direct Hosting Costs"
+explicitly EXCLUDE: hardware purchased to own, operator salaries, developer or
+moderator compensation, stipends, management fees, marketing or advertising
+expenses, software development bounties, Discord boosts or Nitro, unrelated
+projects, reserves exceeding thirty (30) days of active infrastructure invoices,
+and any profit margin or disguised commercial return.
+
+"Corresponding Source" means all source code, build scripts, interface
+definitions, configuration schemas, add-ons, proxies, wrappers, and installation
+instructions necessary for an ordinary recipient to compile and run a
+functionally equivalent instance of the Software or Modified Version.
+"Corresponding Source" explicitly EXCLUDES deployment-specific operational
+secrets, private TLS/SSH/signing keys, account password stores, admin tokens,
+and host or player IP address configurations; Operators need only publish
+non-secret configuration schemas or redacted templates sufficient to build and
+run a functionally equivalent instance.
+
+2. Permitted Uses and Mandatory Source Availability
+
+Subject to full compliance with Sections 3 through 9, you are granted a
+worldwide, royalty-free, non-exclusive copyright license (and the patent
+license in Section 5), revocable solely upon breach as provided in Sections 5
+and 7, to:
+(a) study, compile, and run the Software privately on your local machine or in a
+    private household/local evaluation session;
+(b) copy and redistribute verbatim copies of the Software, or distribute
+    Modified Versions, strictly under the identical terms of this License (with
+    all copyright, NOTICE, LICENSE, REUSE, and third-party notices intact); and
+(c) operate a non-commercial community Public Server using the Software or a
+    Modified Version.
+
+Mandatory Source Availability for Public Servers and Distributions:
+Every Operator of a Public Server (whether running an UNMODIFIED copy of the
+Software or a Modified Version) and every distributor of binaries MUST:
+(i)   make the complete Corresponding Source of the exact version being hosted
+      or distributed publicly available, free of charge, without login walls,
+      paywalls, or registration barriers, via a prominent unauthenticated HTTP or
+      HTTPS repository or archive URL;
+(ii)  set `--source-url` (or equivalent visible configuration) truthfully to that
+      Corresponding Source URL when running a Public Server; and
+(iii) clearly display that Corresponding Source URL to users before or at
+      connection/sign-in and in any public server listing or community page.
+
+3. Strict Prohibition on Monetization; Hosting-Only Voluntary Donations
+
+(a) Absolute Ban on Commercialization and Paywalls.
+Neither the Software nor any Modified Version may be used, distributed, bundled,
+or operated for any commercial purpose or monetary gain. Without limitation, an
+Operator or distributor MUST NOT:
+  (1) sell, rent, lease, license for a fee, or charge access fees for the
+      Software, any Modified Version, server slots, whitelists, accounts,
+      passwords, or client bundles;
+  (2) sell or reward in exchange for money, cryptocurrency, goods, or services
+      any in-game items, cosmetics, loot boxes, progression, unlocks, ranks,
+      badges, queue priority, reserved slots, moderator/admin privileges,
+      unbans, unmutes, gameplay advantages, or custom-mode access;
+  (3) activate or integrate any store backend, external checkout, Patreon,
+      Boosty, Ko-fi, Stripe, PayPal, Tebex, Discord shop/role subscription, or
+      payment gateway that links payment to any access, perk, cosmetic,
+      whitelist, or differentiation; or
+  (4) monetize a Public Server through in-game or launcher advertisements,
+      paid sponsorships, affiliate referrals, or paid traffic redirection.
+
+(b) Anti-Circumvention (Proxies, Wrappers, External Gateways, Discord Paywalls).
+The restrictions in Section 3(a) apply equally regardless of technical layer.
+Gating access to server addresses, signup codes, SSH/VPN tunnels, launcher
+credentials, or Discord channels behind paid memberships, paid roles, paid
+communities, or commercial bundles is a direct violation of this License.
+
+(c) Narrow Exception — Strictly Voluntary Direct Hosting Donations.
+An Operator of an otherwise non-commercial Public Server may accept strictly
+voluntary, non-contingent community donations SOLELY to reimburse verified
+Direct Hosting Costs for that Public Server, provided EVERY condition below
+is continuously satisfied:
+  (1) Zero Reciprocity or Perks: Donors and non-donors MUST receive identical
+      server access, queues, cosmetics, progression, accounts, moderation
+      standards, and community eligibility. No perks, early access, reserved
+      slots, special Discord access, or cosmetic rewards may be tied to
+      donating.
+  (2) Strict Hosting-Cost Cap: Donations collected may be spent ONLY on actual
+      verified third-party Direct Hosting Costs for that Public Server. Any
+      surplus above current monthly hosting invoices MUST NOT be converted into
+      personal income, wages, honoraria, profit, hardware owned by any
+      operator, or unrelated expenses, and MUST either remain strictly in a
+      dedicated hosting balance for future server invoices or cause donation
+      solicitation to pause until depleted.
+  (3) Transparent Public Notice: Wherever donations are requested or accepted,
+      the Operator MUST display clearly and accurately: (i) that contributions
+      are strictly voluntary with zero perks or access conditions, and (ii) the
+      monthly Direct Hosting Cost target and infrastructure cost categories so
+      contributors can verify funds go solely to server hosting.
+
+Any monetization or indirect benefit outside Section 3(c) automatically
+terminates all rights under this License pursuant to Section 7.
+
+4. Third-Party Open-Source Components
+
+This repository incorporates or links third-party open-source components
+identified in NOTICE, REUSE.toml, and LICENSES/ (including components under MIT,
+BSD-2-Clause, BSD-3-Clause, Apache-2.0, ZPL-2.1, Unlicense, and upstream
+AGPL-3.0-or-later where derived from Gamayun or OpenWatch-Tools). Those
+third-party components remain licensed under their respective original terms as
+documented in NOTICE and LICENSES/. Nothing in this License limits any right you
+have directly under those upstream licenses solely with respect to those
+separable upstream components as obtained from their original upstreams; however,
+the OpenWatch Software as an integrated work and all OpenWatch Team original and
+CLA-governed contributions are licensed strictly under this License.
+
+5. Patent Grant and Retaliation
+
+Each Contributor grants you, subject to your compliance with this License, a
+worldwide, royalty-free, non-exclusive patent license to make, use, compile,
+run, and distribute your permitted uses of that Contributor's contributions
+in the Software, strictly for the activities permitted by Sections 2 and 3.
+If you (or an entity under your control) institute patent litigation (including
+a cross-claim or counterclaim) against OpenWatch Team or any contributor
+alleging that the Software or any contribution constitutes direct or
+contributory patent infringement, all copyright and patent licenses granted to
+you under this License terminate immediately as of the date litigation is filed.
+
+6. No Trademark Grant; Third-Party Game Files Disclaimer
+
+This License does not grant any right, title, or interest in any trademark,
+service mark, trade name, or logo, including "OpenWatch", "Overwatch",
+"Battle.net", "Blizzard", or "Blizzard Entertainment". All original game
+designs, logos, names, artwork, and trademarks related to Overwatch and
+Battle.net belong exclusively to Blizzard Entertainment, Inc. Although the
+OpenWatch project mark may appear visually reminiscent of community tooling
+themes, it is strictly the emblem of this independent project and NOT a
+Blizzard trademark or official logo. You MUST NOT misrepresent a Modified
+Version or community Public Server as an official OpenWatch Team or Blizzard
+Entertainment service, or imply any affiliation, sponsorship, or endorsement.
+
+OpenWatch distributes NO copyrighted game client files, artwork, audio, maps,
+models, or proprietary game binaries. Every user and Operator is solely
+responsible for ensuring they possess a lawful copy of their own locally
+installed client software and for complying with all applicable laws in their
+jurisdiction.
+
+7. Termination and Thirty-Day First-Time Cure
+
+Any breach of Sections 2, 3, or 6 automatically terminates all rights granted
+to you under this License as of the date of noncompliance.
+
+First-Time Unintentional Cure: If you cease all violating activity (including
+halting all prohibited monetization/paywalls and publishing full Corresponding
+Source) within thirty (30) days after receiving written notice of violation from
+the Copyright Holder (or immediately upon discovering noncompliance prior to
+notice), and if the breach was your first violation and not a willful
+commercial paywall, your license to run and distribute compliant versions is
+provisionally reinstated only if you remain permanently in compliance
+thereafter. Repeat violations, willful commercialization, or intentional source
+concealment terminate your license permanently unless expressly reinstated in
+writing by OpenWatch Team.
+
+Termination does not extinguish legal liability for unauthorized distribution,
+hosting, or copyright/patent infringement occurring during any period of
+noncompliance.
+
+8. Severability
+
+If any provision of this License is held invalid, illegal, or unenforceable in
+any jurisdiction, the remaining provisions shall remain in full force and effect.
+The invalid provision shall be construed or reformed to the minimum extent
+necessary to make it enforceable while preserving the non-commercial,
+public-source, and zero-paywall intent of this License.
+
+9. Disclaimer of Warranty and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. NO ORAL OR WRITTEN ADVICE OR DOCUMENTATION GIVEN BY
+OPENWATCH TEAM OR ANY CONTRIBUTOR CREATES ANY WARRANTY.
+
+IN NO EVENT SHALL OPENWATCH TEAM, ANY CONTRIBUTOR, OR ANY UPSTREAM AUTHOR BE
+LIABLE FOR ANY CLAIM, DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING WITHOUT LIMITATION LOSS OF DATA, SERVICE
+INTERRUPTION, ACCOUNT OR SOFTWARE LOSS, OR BUSINESS LOSS), HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY (WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+INCLUDING NEGLIGENCE OR OTHERWISE), ARISING IN ANY WAY OUT OF THE USE, HOSTING,
+MODIFICATION, OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

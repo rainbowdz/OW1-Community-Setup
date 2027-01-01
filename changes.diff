@@ -1,0 +1,199 @@
+diff --git a/cmd/openwatch/launcher_layout_windows.go b/cmd/openwatch/launcher_layout_windows.go
+index d30d3d2..6fdc50f 100644
+--- a/cmd/openwatch/launcher_layout_windows.go
++++ b/cmd/openwatch/launcher_layout_windows.go
+@@ -43,7 +43,7 @@ const (
+ 	launcherErrorInk   = 0xf28b82
+ 	launcherSuccessInk = 0x9aca9e
+ 
+-	launcherLegalNotice = "OpenWatch - Copyright (C) 2026 OpenWatch Team. Licensed under the OpenWatch Snapshot License, Version 1.0 (LicenseRef-OpenWatch-Snapshot-1.0, source-available non-commercial), provided AS IS, WITHOUT WARRANTY OF ANY KIND. Independent community interoperability server and launcher; not affiliated with, endorsed by, or sponsored by Blizzard Entertainment, Inc. All third-party trademarks belong to their respective owners. Requires your own lawfully obtained local game installation."
++	launcherLegalNotice = "OpenWatch - Copyright (C) 2026 OpenWatch Team. Licensed under the OpenWatch Snapshot License, Version 1.0 (LicenseRef-OpenWatch-Snapshot-1.0, source-available non-commercial), provided AS IS, WITHOUT WARRANTY OF ANY KIND. Independent community interoperability server and launcher; not affiliated with, endorsed by, or sponsored by Blizzard Entertainment, Inc. All third-party trademarks belong to their respective owners. Requires your own lawfully obtained local game installation. Source: https://github.com/rainbowdz/OW1-Community-Setup"
+ )
+ 
+ func (u *launcherUI) draw(gtx layout.Context) {
+@@ -219,7 +219,7 @@ func (u *launcherUI) drawNoIntegrityModalContent(gtx layout.Context, short bool)
+ 		u.label(13, "This server does not have integrity checks turned on. Understand the risks before joining:", launcherInk),
+ 		u.label(13, "• Other players on this server are not checked for cheats or modified game clients.", launcherMuted),
+ 		u.label(13, "• Match fairness cannot be verified while integrity checks are disabled.", launcherMuted),
+-		u.label(13, "• The official OpenWatch Launcher still filters untrusted server traffic locally to protect your PC.", launcherMuted),
++		u.label(13, "• This community OpenWatch build still filters untrusted server traffic locally to protect your PC.", launcherMuted),
+ 	}
+ 	footerWidget := u.actionPair(
+ 		u.secondary(&u.noIntegrityCancel, "Cancel", true, u.closeNoIntegrityWarning),
+@@ -383,7 +383,7 @@ func (u *launcherUI) authHeaderWidget(short bool) layout.Widget {
+ 	if u.registering {
+ 		title = "Create account"
+ 	}
+-	subtitle := "OpenWatch"
++	subtitle := "OW1 Community Setup"
+ 	if s := u.findServer(u.server); s != nil {
+ 		subtitle = serverDisplayName(s)
+ 	} else if u.server != "" {
+diff --git a/cmd/openwatch/launcher_ui_windows.go b/cmd/openwatch/launcher_ui_windows.go
+index c0cf640..8073c3e 100644
+--- a/cmd/openwatch/launcher_ui_windows.go
++++ b/cmd/openwatch/launcher_ui_windows.go
+@@ -50,6 +50,31 @@ func main() {
+ 	if len(os.Args) > 1 {
+ 		arg := os.Args[1]
+ 		switch {
++		case arg == "--local-status" && len(os.Args) == 3:
++			addr, err := launcherAddress(os.Args[2])
++			if err != nil || strings.Contains(addr, "/") {
++				os.Exit(2)
++			}
++			ctx, cancel := context.WithTimeout(context.Background(), 7*time.Second)
++			defer cancel()
++			st := probeLauncherServer(ctx, addr, "")
++			if !st.Online {
++				fmt.Fprintln(os.Stdout, "unknown")
++				return
++			}
++			players := -1
++			if st.HasPlayers {
++				players = st.Players
++			}
++			state := classifyServerVersion(st.ServerVersion, st.ServerCommit, st.ServerProtocol, st.VersionKnown, version.Release, "")
++			fmt.Fprintln(os.Stdout, st.Latency.Milliseconds(), players, int(state.State))
++			return
++		case arg == "--local-join" && len(os.Args) == 2:
++			// Only the anonymous pipe provided by the parent carries input.
++			if err := readLocalJoin(os.Stdin); err != nil {
++				launcherMessage(err.Error())
++				os.Exit(3)
++			}
+ 		case arg == "version":
+ 			fmt.Fprintln(os.Stdout, "OpenWatch", version.Full())
+ 			return
+@@ -81,7 +106,7 @@ func main() {
+ 		launcherMessage(err.Error())
+ 		return
+ 	}
+-	base = filepath.Join(base, "OpenWatch", "PlayerClient")
++	base = filepath.Join(base, "OW1-Local", "PlayerClient")
+ 	if err := os.MkdirAll(base, 0o700); err == nil {
+ 		_ = fileutil.MakePrivate(base)
+ 	}
+@@ -140,6 +165,7 @@ type launcherSettings struct {
+ }
+ 
+ type launcherUI struct {
++	localStart, localCreated                                                      bool
+ 	report                                                                        string
+ 	copyReport                                                                    widget.Clickable
+ 	reportCopied                                                                  bool
+@@ -244,6 +270,10 @@ func newLauncherUI(base, self string) *launcherUI {
+ 		_ = json.Unmarshal(raw, &cfg)
+ 	}
+ 	movePresets(&cfg)
++	if localJoin != nil {
++		req := localJoin
++		cfg = launcherSettings{Server: req.Server, Account: req.Account, Game: req.Game, LaunchArgs: req.Args, Servers: []string{req.Server}}
++	}
+ 	for _, value := range cfg.HiddenServers {
+ 		if addr, err := launcherAddress(strings.TrimSpace(value)); err == nil && !slices.Contains(u.hiddenServers, addr) {
+ 			u.hiddenServers = append(u.hiddenServers, addr)
+@@ -362,11 +392,14 @@ func launcherColor(hex uint32) color.NRGBA {
+ }
+ 
+ func (u *launcherUI) loop() {
+-	u.w.Option(app.Title("OpenWatch"), app.Size(960, 660), app.MinSize(640, 580), app.Decorated(false))
++	u.w.Option(app.Title("OW1 Community Setup 2.0 | OpenWatch 1.0.8 - unofficial"), app.Size(960, 660), app.MinSize(640, 580), app.Decorated(false))
+ 	smoke := len(os.Args) == 2 && os.Args[1] == "--smoke-ui"
+ 	feedCtx, stopFeed := context.WithCancel(context.Background())
+ 	defer stopFeed()
+ 	if !smoke {
++		if localJoin != nil {
++			u.startLocalJoin()
++		}
+ 		u.refreshServers(false)
+ 		u.syncFeed(!u.startedFromUpdate || u.skipUpdateVersion != "", false)
+ 		if selfupdate.Configured() {
+@@ -519,6 +552,16 @@ func (u *launcherUI) runTask(kind, status string, preserveDiag bool, work func(i
+ 		u.post(func() {
+ 			u.busy = false
+ 			u.busyKind = ""
++			if u.localStart && (kind == "signin" || kind == "register") {
++				u.localStart = false
++				if err == nil && u.session != nil {
++					u.playGame()
++					return
++				}
++				if err != nil && u.localCreated {
++					err = fmt.Errorf("Account created. Sign in again: %w", err)
++				}
++			}
+ 			u.showProgress, u.progress = false, 0
+ 			if err != nil {
+ 				if u.authModalOpen && (kind == "signin" || kind == "register") {
+@@ -762,7 +805,14 @@ func (u *launcherUI) authenticate(action launcherAuthAction) {
+ 				u.invite.SetText("")
+ 				u.pendingFocus = &u.password
+ 			})
+-			return "Account created. Sign in to continue.", nil
++			if !u.localStart {
++				return "Account created. Sign in to continue.", nil
++			}
++			cancel()
++			fresh, stop := context.WithTimeout(context.Background(), signon.DefaultSignInTimeout)
++			defer stop()
++			ctx = fresh
++			u.post(func() { u.authNotice = "Account created. Signing in..."; u.localCreated = true })
+ 		}
+ 		if useSaved {
+ 			var err error
+@@ -1180,3 +1230,54 @@ func (u *launcherUI) browseGame() layout.Widget {
+ 		return border.Layout(gtx, b.Layout)
+ 	}
+ }
++
++// Local build extension. Do not log, persist or pass secrets via flags.
++type localRequest struct {
++	Server, Account, Password, Code, Game, Args string
++	Register                                    bool
++}
++
++var localJoin *localRequest
++
++func readLocalJoin(r io.Reader) error {
++	req := new(localRequest)
++	if err := json.NewDecoder(io.LimitReader(r, 32768)).Decode(req); err != nil {
++		return errors.New("Invalid local input. Reopen the setup app.")
++	}
++	addr, err := launcherAddress(req.Server)
++	if err != nil || addr != req.Server || strings.Contains(addr, "/") || !launcherSecret(req.Account) || !launcherSecret(req.Password) || (req.Register && !launcherSecret(req.Code)) {
++		return errors.New("Check the server and account fields.")
++	}
++	if req.Args != "" && req.Args != "--tank_Region=US" {
++		return errors.New("Invalid game options.")
++	}
++	if !filepath.IsAbs(req.Game) || !strings.EqualFold(filepath.Base(req.Game), "Overwatch.exe") {
++		return errors.New("Select the compatible game client.")
++	}
++	localJoin = req
++	return nil
++}
++func (u *launcherUI) startLocalJoin() {
++	req := localJoin
++	localJoin = nil
++	if req.Server != u.server || req.Account != u.account.Text() || req.Game != u.savedGame {
++		u.failStatus("Server or settings mismatch. Reopen setup.")
++		return
++	}
++	u.openAuthModal(req.Register)
++	u.manualLogin = true
++	u.remember.Value = false
++	u.localStart = true
++	u.password.SetText(req.Password)
++	action := launcherSignIn
++	if req.Register {
++		u.confirm.SetText(req.Password)
++		u.invite.SetText(req.Code)
++		action = launcherRegister
++	}
++	req.Password, req.Code = "", ""
++	u.authenticate(action)
++	if !u.busy {
++		u.localStart = false
++	}
++}

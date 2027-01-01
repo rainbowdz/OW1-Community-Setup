@@ -1,0 +1,156 @@
+version = 1
+
+# Broad repository default FIRST so specific third-party and dual-licensed tables below win
+# under FSFE REUSE 3.3 same-file last-match-wins precedence.
+[[annotations]]
+path = [
+  "LICENSE",
+  "NOTICE",
+  "CLA.md",
+  "CREDITS.md",
+  "README.md",
+  "SECURITY.md",
+  "CONTRIBUTING.md",
+  "CONNECT.md",
+  "AGENTS.md",
+  "REUSE.toml",
+  "Start.cmd",
+  "Launch.ps1",
+  "go.mod",
+  "go.sum",
+  ".gitignore",
+  "**/.gitignore",
+  ".gitattributes",
+  ".dockerignore",
+  "staticcheck.conf",
+  ".githooks/**",
+  ".gitea/**",
+  "proofs/**",
+  "addons/**",
+  "docs/**",
+  "docker/**",
+  "data/**",
+  "tools/**",
+  "**/testdata/**",
+  "**/*.md",
+  "**/*.txt",
+  "**/*.json",
+  "**/*.jsonl",
+  "**/*.csv",
+  "**/*.tsv",
+  "**/*.lean",
+  "**/*.gz",
+  "**/*.prp",
+  "**/*.pieces",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (C) 2026 OpenWatch Team"
+SPDX-License-Identifier = "LicenseRef-OpenWatch-Snapshot-1.0"
+
+[[annotations]]
+path = [
+  "internal/zstd/bits.go",
+  "internal/zstd/block.go",
+  "internal/zstd/fse.go",
+  "internal/zstd/huff.go",
+  "internal/zstd/literals.go",
+  "internal/zstd/window.go",
+  "internal/zstd/xxhash.go",
+  "internal/zstd/zstd.go",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright 2023 The Go Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "dll/third_party/minhook/**"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (C) 2009-2017 Tsuda Kageyu",
+  "Copyright (c) 2008-2009 Vyacheslav Patkov",
+]
+SPDX-License-Identifier = "BSD-2-Clause"
+
+[[annotations]]
+path = "internal/game/stu/schema/types_174.json.gz"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 2016-2024 overtools",
+  "Copyright (C) 2026 OpenWatch Team",
+]
+SPDX-License-Identifier = "MIT AND LicenseRef-OpenWatch-Snapshot-1.0"
+
+[[annotations]]
+path = [
+  "internal/casc/tankcrypt.go",
+  "internal/casc/keys.go",
+  "internal/casc/salsa.go",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 2020 overtools",
+  "Copyright (C) 2026 OpenWatch Team",
+]
+SPDX-License-Identifier = "MIT AND LicenseRef-OpenWatch-Snapshot-1.0"
+
+[[annotations]]
+path = "internal/game/playersettings/playersettings.go"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (C) 2026 OpenWatch Team and Upstream Contributors (see NOTICE)"
+SPDX-License-Identifier = "MIT AND LicenseRef-OpenWatch-Snapshot-1.0"
+
+[[annotations]]
+path = [
+  "data/lobby_seasons_174.json",
+  "data/lobby_career_stats_174.json",
+  "data/ai_spawners_174.json",
+  "internal/bnet/rpc/testdata/bnet.json",
+  "internal/game/combat/testdata/status_scaled.txt",
+  "internal/game/heroselect/testdata/reference_frames.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (C) 2026 Upstream Contributors (see NOTICE)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "data/schemas_174.json",
+  "data/game_schemas_174.json",
+  "data/game_heroes_174.json",
+  "data/game_stats_174.json",
+  "data/arcade_cards_174.json",
+  "data/statescript_codecs_174.json",
+  "data/collision_keys_174.json",
+  "data/collision_props_174.json",
+  "data/game_queues_174.json",
+  "data/hash_names_174.csv",
+  "data/lobby_collection_174.json",
+  "data/lobby_items_174.json",
+  "data/lobby_mapswaps_174.json",
+  "data/lobby_preload_174.json",
+  "internal/game/match/testdata/**",
+  "internal/game/mover/testdata/**",
+  "internal/game/messages/testdata/**",
+  "internal/jamcodec/testdata/**",
+  "internal/game/link/testdata/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (C) 2026 OpenWatch Team and Upstream Contributors (see NOTICE)"
+SPDX-License-Identifier = "MIT AND LicenseRef-OpenWatch-Snapshot-1.0"
+
+# Original OpenWatch test fixtures inside MIT-derived testdata directories stay LicenseRef-OpenWatch-Snapshot-1.0.
+[[annotations]]
+path = [
+  "internal/game/link/testdata/saltedlink.json",
+  "internal/jamcodec/testdata/jamcodec_agreement.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (C) 2026 OpenWatch Team"
+SPDX-License-Identifier = "LicenseRef-OpenWatch-Snapshot-1.0"
+
+# Top-level LICENSE carries an inline SPDX-License-Identifier without SPDX-FileCopyrightText; override applies both cleanly.
+[[annotations]]
+path = "LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (C) 2026 OpenWatch Team"
+SPDX-License-Identifier = "LicenseRef-OpenWatch-Snapshot-1.0"
